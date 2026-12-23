@@ -1,0 +1,1151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project name="LAB_ST1A_SIMPL" version="5.0.2" schema="" Target="EMTDC">
+  <paramlist name="Settings">
+    <param name="creator" value="lab_avr" />
+    <param name="time_duration" value="10.0" />
+    <param name="time_step" value="50.0" />
+    <param name="sample_step" value="100.0" />
+    <param name="chatter_threshold" value=".001" />
+    <param name="branch_threshold" value=".0005" />
+    <param name="StartType" value="0" />
+    <param name="PlotType" value="0" />
+    <param name="output_filename" value="$(Namespace).out" />
+    <param name="SnapType" value="0" />
+    <param name="MrunType" value="0" />
+    <param name="Mruns" value="1" />
+    <param name="description" value="Ensaio do IEEE ST1A simplificado" />
+  </paramlist>
+  <Layers />
+  <List classid="Settings" />
+  <bookmarks />
+  <GlobalSubstitutions name="Default">
+    <List classid="Sub" />
+    <List classid="ValueSet" />
+    <paramlist>
+      <param name="Current" value="" />
+    </paramlist>
+  </GlobalSubstitutions>
+  <definitions>
+    <Definition classid="StationDefn" name="DS" id="300000001" group="" url="" version="" build="" crc="0" view="false">
+      <paramlist name="">
+        <param name="Description" value="" />
+      </paramlist>
+      <schematic classid="StationCanvas">
+        <paramlist />
+        <grouping />
+        <Wire classid="Branch" id="300000002" name="Main" x="180" y="180" w="66" h="82" orient="0" disable="false" defn="Main" recv="-1" send="-1" back="-1">
+          <vertex x="0" y="0" />
+          <vertex x="0" y="18" />
+          <vertex x="54" y="54" />
+          <vertex x="54" y="72" />
+          <User classid="UserCmp" id="300000003" name="LAB_ST1A_SIMPL:Main" x="0" y="0" w="120" h="80" z="-1" orient="0" defn="LAB_ST1A_SIMPL:Main" link="-1" q="4" disable="false">
+            <paramlist name="" link="-1" crc="0" />
+          </User>
+        </Wire>
+      </schematic>
+    </Definition>
+    <Definition classid="UserCmpDefn" name="ENSAIO_ENTRADAS" id="300000004" group="" url="" version="" build="" crc="0" view="false" instances="0" date="0">
+      <paramlist>
+        <param name="Description" value="Le ensaio_entradas.txt (t VT DVREF VS) e gera as entradas do ensaio" />
+      </paramlist>
+      <graphics>
+        <Port classid="Port" x="72" y="0">
+          <paramlist>
+            <param name="mode" value="2" />
+            <param name="name" value="VT" />
+            <param name="datatype" value="3" />
+            <param name="dim" value="1" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Port>
+        <Port classid="Port" x="72" y="36">
+          <paramlist>
+            <param name="mode" value="2" />
+            <param name="name" value="DVREF" />
+            <param name="datatype" value="3" />
+            <param name="dim" value="1" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Port>
+        <Port classid="Port" x="72" y="72">
+          <paramlist>
+            <param name="mode" value="2" />
+            <param name="name" value="VS" />
+            <param name="datatype" value="3" />
+            <param name="dim" value="1" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Port>
+        <Gfx classid="Graphics.Rectangle" x="-54" y="-18" w="108" h="108">
+          <paramlist>
+            <param name="cond" value="true" />
+            <param name="color" value="black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="" />
+            <param name="fill_fg" value="Black" />
+            <param name="fill_bg" value="White" />
+            <param name="fill_style" value="0" />
+          </paramlist>
+        </Gfx>
+        <Gfx classid="Graphics.Text" x="0" y="-4">
+          <paramlist>
+            <param name="text" value="ENSAIO" />
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="angle" value="0" />
+            <param name="anchor" value="0" />
+            <param name="full_font" value="Tahoma, 12world" />
+          </paramlist>
+        </Gfx>
+        <Gfx classid="Graphics.Line" x="72" y="0">
+          <paramlist>
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="VT" />
+          </paramlist>
+          <vertex x="0" y="0" />
+          <vertex x="-18" y="0" />
+        </Gfx>
+        <Gfx classid="Graphics.Line" x="72" y="36">
+          <paramlist>
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="DVREF" />
+          </paramlist>
+          <vertex x="0" y="0" />
+          <vertex x="-18" y="0" />
+        </Gfx>
+        <Gfx classid="Graphics.Line" x="72" y="72">
+          <paramlist>
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="VS" />
+          </paramlist>
+          <vertex x="0" y="0" />
+          <vertex x="-18" y="0" />
+        </Gfx>
+      </graphics>
+      <form w="320" h="400" splitter="60" category-width="180" help-width="490">
+        <category name="Configuration">
+          <cond>true</cond>
+          <parameter type="Text" name="Name" desc="Name of the component" group="" allowemptystr="true">
+            <value />
+          </parameter>
+        </category>
+        <category name="Parametros">
+          <cond>true</cond>
+          <parameter type="Real" name="VT0" desc="VT sem arquivo de ensaio [pu]" group="" content_type="Literal" min="-1e+308" max="1e+308">
+            <value>1.0</value>
+          </parameter>
+        </category>
+      </form>
+      <script>
+        <segment name="Fortran" classid="CoreSegment">#STORAGE REAL:201
+#LOCAL INTEGER ZN, ZI, ZIO, ZJ
+#LOCAL REAL ZA
+      ! le a tabela do ensaio (t VT DVREF VS) uma unica vez, em t = 0
+      IF (TIMEZERO) THEN
+        ZN = 0
+        OPEN(UNIT=91, FILE='ensaio_entradas.txt', STATUS='OLD',
+     &amp;       IOSTAT=ZIO)
+        IF (ZIO .EQ. 0) THEN
+          DO ZI = 1, 50
+            ZJ = NSTORF + 4*(ZI - 1)
+            READ(91, *, IOSTAT=ZIO) STORF(ZJ+1), STORF(ZJ+2),
+     &amp;           STORF(ZJ+3), STORF(ZJ+4)
+            IF (ZIO .NE. 0) EXIT
+            ZN = ZI
+          ENDDO
+          CLOSE(91)
+        ENDIF
+        STORF(NSTORF+200) = REAL(ZN)
+      ENDIF
+      ZN = NINT(STORF(NSTORF+200))
+      IF (ZN .EQ. 0) THEN
+        $VT = $VT0
+        $DVREF = 0.0
+        $VS = 0.0
+      ELSE
+        ZI = 1
+        DO ZJ = 1, ZN - 1
+          IF (STORF(NSTORF+4*ZJ+1) .LE. TIME + 1.0E-9) ZI = ZJ + 1
+        ENDDO
+        ZJ = NSTORF + 4*(ZI - 1)
+        IF (ZI .GE. ZN) THEN
+          $VT = STORF(ZJ+2)
+          $DVREF = STORF(ZJ+3)
+          $VS = STORF(ZJ+4)
+        ELSE IF (STORF(ZJ+5) - STORF(ZJ+1) .LT. 1.0E-12) THEN
+          $VT = STORF(ZJ+6)
+          $DVREF = STORF(ZJ+7)
+          $VS = STORF(ZJ+8)
+        ELSE
+          ZA = (TIME - STORF(ZJ+1))/(STORF(ZJ+5) - STORF(ZJ+1))
+          $VT = STORF(ZJ+2) + ZA*(STORF(ZJ+6) - STORF(ZJ+2))
+          $DVREF = STORF(ZJ+3) + ZA*(STORF(ZJ+7) - STORF(ZJ+3))
+          $VS = STORF(ZJ+4) + ZA*(STORF(ZJ+8) - STORF(ZJ+4))
+        ENDIF
+      ENDIF
+      NSTORF = NSTORF + 201
+</segment>
+      </script>
+    </Definition>
+    <Definition classid="UserCmpDefn" name="ST1A_SIMPL_F" id="300000005" group="" url="" version="" build="" crc="0" view="false" instances="0" date="0">
+      <paramlist>
+        <param name="Description" value="IEEE ST1A simplificado em Fortran (gerado da base)" />
+      </paramlist>
+      <graphics>
+        <Port classid="Port" x="-72" y="0">
+          <paramlist>
+            <param name="mode" value="1" />
+            <param name="name" value="VT" />
+            <param name="datatype" value="3" />
+            <param name="dim" value="1" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Port>
+        <Port classid="Port" x="-72" y="36">
+          <paramlist>
+            <param name="mode" value="1" />
+            <param name="name" value="DVREF" />
+            <param name="datatype" value="3" />
+            <param name="dim" value="1" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Port>
+        <Port classid="Port" x="-72" y="72">
+          <paramlist>
+            <param name="mode" value="1" />
+            <param name="name" value="VS" />
+            <param name="datatype" value="3" />
+            <param name="dim" value="1" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Port>
+        <Port classid="Port" x="72" y="0">
+          <paramlist>
+            <param name="mode" value="2" />
+            <param name="name" value="EFD" />
+            <param name="datatype" value="3" />
+            <param name="dim" value="1" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Port>
+        <Port classid="Port" x="72" y="36">
+          <paramlist>
+            <param name="mode" value="2" />
+            <param name="name" value="VM" />
+            <param name="datatype" value="3" />
+            <param name="dim" value="1" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Port>
+        <Port classid="Port" x="72" y="72">
+          <paramlist>
+            <param name="mode" value="2" />
+            <param name="name" value="VERR" />
+            <param name="datatype" value="3" />
+            <param name="dim" value="1" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Port>
+        <Gfx classid="Graphics.Rectangle" x="-54" y="-18" w="108" h="108">
+          <paramlist>
+            <param name="cond" value="true" />
+            <param name="color" value="black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="" />
+            <param name="fill_fg" value="Black" />
+            <param name="fill_bg" value="White" />
+            <param name="fill_style" value="0" />
+          </paramlist>
+        </Gfx>
+        <Gfx classid="Graphics.Text" x="0" y="-4">
+          <paramlist>
+            <param name="text" value="ST1A_SIMPL" />
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="angle" value="0" />
+            <param name="anchor" value="0" />
+            <param name="full_font" value="Tahoma, 12world" />
+          </paramlist>
+        </Gfx>
+        <Gfx classid="Graphics.Text" x="0" y="10">
+          <paramlist>
+            <param name="text" value="Fortran" />
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="angle" value="0" />
+            <param name="anchor" value="0" />
+            <param name="full_font" value="Tahoma, 12world" />
+          </paramlist>
+        </Gfx>
+        <Gfx classid="Graphics.Line" x="-72" y="0">
+          <paramlist>
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="VT" />
+          </paramlist>
+          <vertex x="0" y="0" />
+          <vertex x="18" y="0" />
+        </Gfx>
+        <Gfx classid="Graphics.Line" x="-72" y="36">
+          <paramlist>
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="DVREF" />
+          </paramlist>
+          <vertex x="0" y="0" />
+          <vertex x="18" y="0" />
+        </Gfx>
+        <Gfx classid="Graphics.Line" x="-72" y="72">
+          <paramlist>
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="VS" />
+          </paramlist>
+          <vertex x="0" y="0" />
+          <vertex x="18" y="0" />
+        </Gfx>
+        <Gfx classid="Graphics.Line" x="72" y="0">
+          <paramlist>
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="EFD" />
+          </paramlist>
+          <vertex x="0" y="0" />
+          <vertex x="-18" y="0" />
+        </Gfx>
+        <Gfx classid="Graphics.Line" x="72" y="36">
+          <paramlist>
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="VM" />
+          </paramlist>
+          <vertex x="0" y="0" />
+          <vertex x="-18" y="0" />
+        </Gfx>
+        <Gfx classid="Graphics.Line" x="72" y="72">
+          <paramlist>
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="VERR" />
+          </paramlist>
+          <vertex x="0" y="0" />
+          <vertex x="-18" y="0" />
+        </Gfx>
+      </graphics>
+      <form w="320" h="400" splitter="60" category-width="180" help-width="490">
+        <category name="Configuration">
+          <cond>true</cond>
+          <parameter type="Text" name="Name" desc="Name of the component" group="" allowemptystr="true">
+            <value />
+          </parameter>
+        </category>
+        <category name="Parametros">
+          <cond>true</cond>
+          <parameter type="Real" name="TR" desc="Constante de tempo do transdutor [s]" group="" content_type="Literal" min="-1e+308" max="1e+308">
+            <value>0.02</value>
+          </parameter>
+          <parameter type="Real" name="VIMAX" desc="Limite máximo do erro de tensão [pu]" group="" content_type="Literal" min="-1e+308" max="1e+308">
+            <value>0.2</value>
+          </parameter>
+          <parameter type="Real" name="VIMIN" desc="Limite mínimo do erro de tensão [pu]" group="" content_type="Literal" min="-1e+308" max="1e+308">
+            <value>-0.2</value>
+          </parameter>
+          <parameter type="Real" name="TC" desc="Constante de avanço [s]" group="" content_type="Literal" min="-1e+308" max="1e+308">
+            <value>1.0</value>
+          </parameter>
+          <parameter type="Real" name="TB" desc="Constante de atraso [s]" group="" content_type="Literal" min="-1e+308" max="1e+308">
+            <value>10.0</value>
+          </parameter>
+          <parameter type="Real" name="KA" desc="Ganho do regulador [pu/pu]" group="" content_type="Literal" min="-1e+308" max="1e+308">
+            <value>200.0</value>
+          </parameter>
+          <parameter type="Real" name="TA" desc="Constante de tempo do regulador [s]" group="" content_type="Literal" min="-1e+308" max="1e+308">
+            <value>0.02</value>
+          </parameter>
+          <parameter type="Real" name="VRMAX" desc="Teto positivo (multiplica VT) [pu]" group="" content_type="Literal" min="-1e+308" max="1e+308">
+            <value>5.0</value>
+          </parameter>
+          <parameter type="Real" name="VRMIN" desc="Teto negativo (multiplica VT) [pu]" group="" content_type="Literal" min="-1e+308" max="1e+308">
+            <value>-4.0</value>
+          </parameter>
+          <parameter type="Real" name="EFD0" desc="EFD no regime inicial [pu]" group="" content_type="Literal" min="-1e+308" max="1e+308">
+            <value>1.6</value>
+          </parameter>
+        </category>
+      </form>
+      <script>
+        <segment name="Fortran" classid="CoreSegment">#STORAGE REAL:7
+#LOCAL REAL ZK, ZG, ZX, ZY, ZB0, ZB1, ZA0, ZA1, ZLO, ZHI
+#LOCAL REAL ZVREF0, ZVM, ZVERR, ZVI, ZVLL, ZVRMX
+#LOCAL REAL ZVRMN, ZEFD
+      ! IEEE ST1A simplificado - gerado a partir da base (CDU ST1A_SIMPL
+      ! ---- inicializacao em regime (ENTRAD)
+      IF (TIMEZERO) THEN
+        STORF(NSTORF+0) = ($EFD0)/($KA) + $VT - $VS
+      ENDIF
+      ZVREF0 = STORF(NSTORF+0)
+      ! ---- 0010 LEDLAG: transdutor 1/(1+sTR)
+      ZX = $VT
+      ZB0 = 1.0
+      ZB1 = 0.0
+      ZA0 = 1.0
+      ZA1 = ($TR)
+      IF (TIMEZERO .OR. ABS(ZA1) .LT. 1.0E-12) THEN
+        ZY = ZB0/ZA0*ZX
+      ELSE
+        ZK = 2.0/DELT
+        ZY = ((ZB0 + ZB1*ZK)*ZX + (ZB0 - ZB1*ZK)*STORF(NSTORF+1) -
+     &amp;      (ZA0 - ZA1*ZK)*STORF(NSTORF+2))/(ZA0 + ZA1*ZK)
+      ENDIF
+      STORF(NSTORF+1) = ZX
+      STORF(NSTORF+2) = ZY
+      ZVM = ZY
+      ! ---- 0020 SOMA: erro de tensao
+      ZVERR = ZVREF0 + $DVREF - ZVM + $VS
+      ! ---- 0030 LIMITA: limite do erro
+      ZVI = MAX(($VIMIN), MIN(($VIMAX), ZVERR))
+      ! ---- 0040 LEDLAG: avanco-atraso (1+sTC)/(1+sTB)
+      ZX = ZVI
+      ZB0 = 1.0
+      ZB1 = ($TC)
+      ZA0 = 1.0
+      ZA1 = ($TB)
+      IF (TIMEZERO .OR. ABS(ZA1) .LT. 1.0E-12) THEN
+        ZY = ZB0/ZA0*ZX
+      ELSE
+        ZK = 2.0/DELT
+        ZY = ((ZB0 + ZB1*ZK)*ZX + (ZB0 - ZB1*ZK)*STORF(NSTORF+3) -
+     &amp;      (ZA0 - ZA1*ZK)*STORF(NSTORF+4))/(ZA0 + ZA1*ZK)
+      ENDIF
+      STORF(NSTORF+3) = ZX
+      STORF(NSTORF+4) = ZY
+      ZVLL = ZY
+      ! ---- 0050 GANHO: teto positivo VT*VRMAX
+      ZVRMX = ($VRMAX)*$VT
+      ! ---- 0060 GANHO: teto negativo VT*VRMIN
+      ZVRMN = ($VRMIN)*$VT
+      ! ---- 0070 LEDLAG: amplificador KA/(1+sTA), limite no estado
+      ZX = ZVLL
+      ZB0 = ($KA)
+      ZB1 = 0.0
+      ZA0 = 1.0
+      ZA1 = ($TA)
+      IF (TIMEZERO .OR. ABS(ZA1) .LT. 1.0E-12) THEN
+        ZY = ZB0/ZA0*ZX
+      ELSE
+        ZK = 2.0/DELT
+        ZY = ((ZB0 + ZB1*ZK)*ZX + (ZB0 - ZB1*ZK)*STORF(NSTORF+5) -
+     &amp;      (ZA0 - ZA1*ZK)*STORF(NSTORF+6))/(ZA0 + ZA1*ZK)
+      ENDIF
+      ZG = 0.0
+      IF (ABS(ZA1) .GE. 1.0E-12) ZG = ZB1/ZA1
+      ZLO = ZVRMN
+      ZHI = ZVRMX
+      ZY = MAX(ZLO, MIN(ZHI, ZY - ZG*ZX)) + ZG*ZX
+      STORF(NSTORF+5) = ZX
+      STORF(NSTORF+6) = ZY
+      ZEFD = ZY
+      ! ---- saidas
+      $EFD = ZEFD
+      $VM = ZVM
+      $VERR = ZVERR
+      NSTORF = NSTORF + 7
+</segment>
+      </script>
+    </Definition>
+    <Definition classid="UserCmpDefn" name="ST1A_SIMPL_DLL" id="300000006" group="" url="" version="" build="" crc="0" view="false" instances="0" date="0">
+      <paramlist>
+        <param name="Description" value="IEEE ST1A simplificado chamando ST1A_SIMPL.dll (IEEE/CIGRE)" />
+      </paramlist>
+      <graphics>
+        <Port classid="Port" x="-72" y="0">
+          <paramlist>
+            <param name="mode" value="1" />
+            <param name="name" value="VT" />
+            <param name="datatype" value="3" />
+            <param name="dim" value="1" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Port>
+        <Port classid="Port" x="-72" y="36">
+          <paramlist>
+            <param name="mode" value="1" />
+            <param name="name" value="DVREF" />
+            <param name="datatype" value="3" />
+            <param name="dim" value="1" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Port>
+        <Port classid="Port" x="-72" y="72">
+          <paramlist>
+            <param name="mode" value="1" />
+            <param name="name" value="VS" />
+            <param name="datatype" value="3" />
+            <param name="dim" value="1" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Port>
+        <Port classid="Port" x="72" y="0">
+          <paramlist>
+            <param name="mode" value="2" />
+            <param name="name" value="EFD" />
+            <param name="datatype" value="3" />
+            <param name="dim" value="1" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Port>
+        <Port classid="Port" x="72" y="36">
+          <paramlist>
+            <param name="mode" value="2" />
+            <param name="name" value="VM" />
+            <param name="datatype" value="3" />
+            <param name="dim" value="1" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Port>
+        <Port classid="Port" x="72" y="72">
+          <paramlist>
+            <param name="mode" value="2" />
+            <param name="name" value="VERR" />
+            <param name="datatype" value="3" />
+            <param name="dim" value="1" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Port>
+        <Gfx classid="Graphics.Rectangle" x="-54" y="-18" w="108" h="108">
+          <paramlist>
+            <param name="cond" value="true" />
+            <param name="color" value="black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="" />
+            <param name="fill_fg" value="Black" />
+            <param name="fill_bg" value="White" />
+            <param name="fill_style" value="0" />
+          </paramlist>
+        </Gfx>
+        <Gfx classid="Graphics.Text" x="0" y="-4">
+          <paramlist>
+            <param name="text" value="ST1A_SIMPL" />
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="angle" value="0" />
+            <param name="anchor" value="0" />
+            <param name="full_font" value="Tahoma, 12world" />
+          </paramlist>
+        </Gfx>
+        <Gfx classid="Graphics.Text" x="0" y="10">
+          <paramlist>
+            <param name="text" value="DLL" />
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="angle" value="0" />
+            <param name="anchor" value="0" />
+            <param name="full_font" value="Tahoma, 12world" />
+          </paramlist>
+        </Gfx>
+        <Gfx classid="Graphics.Line" x="-72" y="0">
+          <paramlist>
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="VT" />
+          </paramlist>
+          <vertex x="0" y="0" />
+          <vertex x="18" y="0" />
+        </Gfx>
+        <Gfx classid="Graphics.Line" x="-72" y="36">
+          <paramlist>
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="DVREF" />
+          </paramlist>
+          <vertex x="0" y="0" />
+          <vertex x="18" y="0" />
+        </Gfx>
+        <Gfx classid="Graphics.Line" x="-72" y="72">
+          <paramlist>
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="VS" />
+          </paramlist>
+          <vertex x="0" y="0" />
+          <vertex x="18" y="0" />
+        </Gfx>
+        <Gfx classid="Graphics.Line" x="72" y="0">
+          <paramlist>
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="EFD" />
+          </paramlist>
+          <vertex x="0" y="0" />
+          <vertex x="-18" y="0" />
+        </Gfx>
+        <Gfx classid="Graphics.Line" x="72" y="36">
+          <paramlist>
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="VM" />
+          </paramlist>
+          <vertex x="0" y="0" />
+          <vertex x="-18" y="0" />
+        </Gfx>
+        <Gfx classid="Graphics.Line" x="72" y="72">
+          <paramlist>
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="VERR" />
+          </paramlist>
+          <vertex x="0" y="0" />
+          <vertex x="-18" y="0" />
+        </Gfx>
+      </graphics>
+      <form w="320" h="400" splitter="60" category-width="180" help-width="490">
+        <category name="Configuration">
+          <cond>true</cond>
+          <parameter type="Text" name="Name" desc="Name of the component" group="" allowemptystr="true">
+            <value />
+          </parameter>
+        </category>
+        <category name="Parametros">
+          <cond>true</cond>
+          <parameter type="Real" name="TR" desc="Constante de tempo do transdutor [s]" group="" content_type="Literal" min="-1e+308" max="1e+308">
+            <value>0.02</value>
+          </parameter>
+          <parameter type="Real" name="VIMAX" desc="Limite máximo do erro de tensão [pu]" group="" content_type="Literal" min="-1e+308" max="1e+308">
+            <value>0.2</value>
+          </parameter>
+          <parameter type="Real" name="VIMIN" desc="Limite mínimo do erro de tensão [pu]" group="" content_type="Literal" min="-1e+308" max="1e+308">
+            <value>-0.2</value>
+          </parameter>
+          <parameter type="Real" name="TC" desc="Constante de avanço [s]" group="" content_type="Literal" min="-1e+308" max="1e+308">
+            <value>1.0</value>
+          </parameter>
+          <parameter type="Real" name="TB" desc="Constante de atraso [s]" group="" content_type="Literal" min="-1e+308" max="1e+308">
+            <value>10.0</value>
+          </parameter>
+          <parameter type="Real" name="KA" desc="Ganho do regulador [pu/pu]" group="" content_type="Literal" min="-1e+308" max="1e+308">
+            <value>200.0</value>
+          </parameter>
+          <parameter type="Real" name="TA" desc="Constante de tempo do regulador [s]" group="" content_type="Literal" min="-1e+308" max="1e+308">
+            <value>0.02</value>
+          </parameter>
+          <parameter type="Real" name="VRMAX" desc="Teto positivo (multiplica VT) [pu]" group="" content_type="Literal" min="-1e+308" max="1e+308">
+            <value>5.0</value>
+          </parameter>
+          <parameter type="Real" name="VRMIN" desc="Teto negativo (multiplica VT) [pu]" group="" content_type="Literal" min="-1e+308" max="1e+308">
+            <value>-4.0</value>
+          </parameter>
+          <parameter type="Real" name="EFD0" desc="EFD no regime inicial [pu]" group="" content_type="Literal" min="-1e+308" max="1e+308">
+            <value>1.6</value>
+          </parameter>
+        </category>
+      </form>
+      <script>
+        <segment name="Fortran" classid="CoreSegment">#STORAGE REAL:16 INTEGER:1
+#LOCAL INTEGER ZH, ZKR, ZF
+      ! IEEE ST1A simplificado - chamada da DLL IEEE/CIGRE (ST1A_SIMPL.d
+      ! buffers em STORF: entradas, saidas e parametros
+      ZKR = KIND(STORF(NSTORF))
+      ZH = STORI(NSTORI)
+      ZF = 0
+      IF (TIMEZERO) ZF = 1
+      STORF(NSTORF+0) = $VT
+      STORF(NSTORF+1) = $DVREF
+      STORF(NSTORF+2) = $VS
+      STORF(NSTORF+6) = ($TR)
+      STORF(NSTORF+7) = ($VIMAX)
+      STORF(NSTORF+8) = ($VIMIN)
+      STORF(NSTORF+9) = ($TC)
+      STORF(NSTORF+10) = ($TB)
+      STORF(NSTORF+11) = ($KA)
+      STORF(NSTORF+12) = ($TA)
+      STORF(NSTORF+13) = ($VRMAX)
+      STORF(NSTORF+14) = ($VRMIN)
+      STORF(NSTORF+15) = ($EFD0)
+      CALL CIGSTP(ZH, ZF, ZKR, TIME, DELT, STORF(NSTORF+0),
+     &amp;    STORF(NSTORF+3), STORF(NSTORF+6), 3, 3, 10)
+      $EFD = STORF(NSTORF+3)
+      $VM = STORF(NSTORF+4)
+      $VERR = STORF(NSTORF+5)
+      STORI(NSTORI) = ZH
+      NSTORF = NSTORF + 16
+      NSTORI = NSTORI + 1
+</segment>
+      </script>
+    </Definition>
+    <Definition classid="UserCmpDefn" name="REGISTRO_SAIDAS" id="300000007" group="" url="" version="" build="" crc="0" view="false" instances="0" date="0">
+      <paramlist>
+        <param name="Description" value="Grava ensaio_saidas.csv" />
+      </paramlist>
+      <graphics>
+        <Port classid="Port" x="-72" y="0">
+          <paramlist>
+            <param name="mode" value="1" />
+            <param name="name" value="VT" />
+            <param name="datatype" value="3" />
+            <param name="dim" value="1" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Port>
+        <Port classid="Port" x="-72" y="36">
+          <paramlist>
+            <param name="mode" value="1" />
+            <param name="name" value="DVREF" />
+            <param name="datatype" value="3" />
+            <param name="dim" value="1" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Port>
+        <Port classid="Port" x="-72" y="72">
+          <paramlist>
+            <param name="mode" value="1" />
+            <param name="name" value="VS" />
+            <param name="datatype" value="3" />
+            <param name="dim" value="1" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Port>
+        <Port classid="Port" x="-72" y="108">
+          <paramlist>
+            <param name="mode" value="1" />
+            <param name="name" value="EFD_F" />
+            <param name="datatype" value="3" />
+            <param name="dim" value="1" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Port>
+        <Port classid="Port" x="-72" y="144">
+          <paramlist>
+            <param name="mode" value="1" />
+            <param name="name" value="VM_F" />
+            <param name="datatype" value="3" />
+            <param name="dim" value="1" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Port>
+        <Port classid="Port" x="-72" y="180">
+          <paramlist>
+            <param name="mode" value="1" />
+            <param name="name" value="VERR_F" />
+            <param name="datatype" value="3" />
+            <param name="dim" value="1" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Port>
+        <Port classid="Port" x="-72" y="216">
+          <paramlist>
+            <param name="mode" value="1" />
+            <param name="name" value="EFD_D" />
+            <param name="datatype" value="3" />
+            <param name="dim" value="1" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Port>
+        <Port classid="Port" x="-72" y="252">
+          <paramlist>
+            <param name="mode" value="1" />
+            <param name="name" value="VM_D" />
+            <param name="datatype" value="3" />
+            <param name="dim" value="1" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Port>
+        <Port classid="Port" x="-72" y="288">
+          <paramlist>
+            <param name="mode" value="1" />
+            <param name="name" value="VERR_D" />
+            <param name="datatype" value="3" />
+            <param name="dim" value="1" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Port>
+        <Gfx classid="Graphics.Rectangle" x="-54" y="-18" w="108" h="324">
+          <paramlist>
+            <param name="cond" value="true" />
+            <param name="color" value="black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="" />
+            <param name="fill_fg" value="Black" />
+            <param name="fill_bg" value="White" />
+            <param name="fill_style" value="0" />
+          </paramlist>
+        </Gfx>
+        <Gfx classid="Graphics.Text" x="0" y="-4">
+          <paramlist>
+            <param name="text" value="REGISTRO" />
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="angle" value="0" />
+            <param name="anchor" value="0" />
+            <param name="full_font" value="Tahoma, 12world" />
+          </paramlist>
+        </Gfx>
+        <Gfx classid="Graphics.Text" x="0" y="10">
+          <paramlist>
+            <param name="text" value="CSV" />
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="angle" value="0" />
+            <param name="anchor" value="0" />
+            <param name="full_font" value="Tahoma, 12world" />
+          </paramlist>
+        </Gfx>
+        <Gfx classid="Graphics.Line" x="-72" y="0">
+          <paramlist>
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="VT" />
+          </paramlist>
+          <vertex x="0" y="0" />
+          <vertex x="18" y="0" />
+        </Gfx>
+        <Gfx classid="Graphics.Line" x="-72" y="36">
+          <paramlist>
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="DVREF" />
+          </paramlist>
+          <vertex x="0" y="0" />
+          <vertex x="18" y="0" />
+        </Gfx>
+        <Gfx classid="Graphics.Line" x="-72" y="72">
+          <paramlist>
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="VS" />
+          </paramlist>
+          <vertex x="0" y="0" />
+          <vertex x="18" y="0" />
+        </Gfx>
+        <Gfx classid="Graphics.Line" x="-72" y="108">
+          <paramlist>
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="EFD_F" />
+          </paramlist>
+          <vertex x="0" y="0" />
+          <vertex x="18" y="0" />
+        </Gfx>
+        <Gfx classid="Graphics.Line" x="-72" y="144">
+          <paramlist>
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="VM_F" />
+          </paramlist>
+          <vertex x="0" y="0" />
+          <vertex x="18" y="0" />
+        </Gfx>
+        <Gfx classid="Graphics.Line" x="-72" y="180">
+          <paramlist>
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="VERR_F" />
+          </paramlist>
+          <vertex x="0" y="0" />
+          <vertex x="18" y="0" />
+        </Gfx>
+        <Gfx classid="Graphics.Line" x="-72" y="216">
+          <paramlist>
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="EFD_D" />
+          </paramlist>
+          <vertex x="0" y="0" />
+          <vertex x="18" y="0" />
+        </Gfx>
+        <Gfx classid="Graphics.Line" x="-72" y="252">
+          <paramlist>
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="VM_D" />
+          </paramlist>
+          <vertex x="0" y="0" />
+          <vertex x="18" y="0" />
+        </Gfx>
+        <Gfx classid="Graphics.Line" x="-72" y="288">
+          <paramlist>
+            <param name="cond" value="true" />
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="VERR_D" />
+          </paramlist>
+          <vertex x="0" y="0" />
+          <vertex x="18" y="0" />
+        </Gfx>
+      </graphics>
+      <form w="320" h="400" splitter="60" category-width="180" help-width="490">
+        <category name="Configuration">
+          <cond>true</cond>
+          <parameter type="Text" name="Name" desc="Name of the component" group="" allowemptystr="true">
+            <value />
+          </parameter>
+        </category>
+        <category name="Parametros">
+          <cond>true</cond>
+          <parameter type="Real" name="NDEC" desc="Gravar a cada N passos" group="" content_type="Literal" min="-1e+308" max="1e+308">
+            <value>20.0</value>
+          </parameter>
+        </category>
+      </form>
+      <script>
+        <segment name="Fortran" classid="CoreSegment">#STORAGE INTEGER:1
+      ! grava as saidas do ensaio em arquivo texto (CSV)
+      IF (TIMEZERO) THEN
+        OPEN(UNIT=92, FILE='ensaio_saidas.csv', STATUS='REPLACE')
+        WRITE(92,'(A)')
+     &amp;      't,VT,DVREF,VS,EFD_F,VM_F,VERR_F,EFD_D,VM_D,VERR_D'
+        STORI(NSTORI) = 0
+      ENDIF
+      IF (MOD(STORI(NSTORI), MAX(1, NINT($NDEC))) .EQ. 0) THEN
+        WRITE(92,'(ES17.9,9(",",ES17.9))') TIME, $VT, $DVREF, $VS,
+     &amp;      $EFD_F, $VM_F, $VERR_F, $EFD_D, $VM_D, $VERR_D
+        FLUSH(92)
+      ENDIF
+      STORI(NSTORI) = STORI(NSTORI) + 1
+      NSTORI = NSTORI + 1
+</segment>
+      </script>
+    </Definition>
+    <Definition classid="UserCmpDefn" name="Main" id="300000008" group="" url="" version="" build="" crc="0" key="" view="false" date="0">
+      <paramlist name="">
+        <param name="Description" value="" />
+      </paramlist>
+      <form name="" w="320" h="400" splitter="60" />
+      <graphics viewBox="-200 -200 200 200" size="2" />
+      <schematic classid="UserCanvas">
+        <paramlist>
+          <param name="show_grid" value="1" />
+          <param name="size" value="0" />
+          <param name="orient" value="1" />
+          <param name="show_border" value="0" />
+          <param name="monitor_bus_voltage" value="0" />
+          <param name="show_signal" value="0" />
+          <param name="show_virtual" value="0" />
+          <param name="show_sequence" value="0" />
+          <param name="auto_sequence" value="1" />
+        </paramlist>
+        <grouping />
+        <User classid="UserCmp" id="300000009" name="LAB_ST1A_SIMPL:ENSAIO_ENTRADAS" x="180" y="180" w="120" h="80" z="-1" orient="0" defn="LAB_ST1A_SIMPL:ENSAIO_ENTRADAS" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="0">
+            <param name="Name" value="ENSAIO_ENTRADAS" />
+            <param name="VT0" value="1.0" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="300000010" name="master:datalabel" x="252" y="180" w="120" h="80" z="-1" orient="0" defn="master:datalabel" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="0">
+            <param name="Name" value="VT" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="300000011" name="master:datalabel" x="252" y="216" w="120" h="80" z="-1" orient="0" defn="master:datalabel" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="0">
+            <param name="Name" value="DVREF" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="300000012" name="master:datalabel" x="252" y="252" w="120" h="80" z="-1" orient="0" defn="master:datalabel" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="0">
+            <param name="Name" value="VS" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="300000013" name="LAB_ST1A_SIMPL:ST1A_SIMPL_F" x="540" y="180" w="120" h="80" z="-1" orient="0" defn="LAB_ST1A_SIMPL:ST1A_SIMPL_F" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="0">
+            <param name="Name" value="ST1A_SIMPL_F" />
+            <param name="TR" value="0.02" />
+            <param name="VIMAX" value="0.2" />
+            <param name="VIMIN" value="-0.2" />
+            <param name="TC" value="1.0" />
+            <param name="TB" value="10.0" />
+            <param name="KA" value="200.0" />
+            <param name="TA" value="0.02" />
+            <param name="VRMAX" value="5.0" />
+            <param name="VRMIN" value="-4.0" />
+            <param name="EFD0" value="1.6" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="300000014" name="master:datalabel" x="468" y="180" w="120" h="80" z="-1" orient="0" defn="master:datalabel" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="0">
+            <param name="Name" value="VT" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="300000015" name="master:datalabel" x="468" y="216" w="120" h="80" z="-1" orient="0" defn="master:datalabel" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="0">
+            <param name="Name" value="DVREF" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="300000016" name="master:datalabel" x="468" y="252" w="120" h="80" z="-1" orient="0" defn="master:datalabel" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="0">
+            <param name="Name" value="VS" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="300000017" name="master:datalabel" x="612" y="180" w="120" h="80" z="-1" orient="0" defn="master:datalabel" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="0">
+            <param name="Name" value="EFD_F" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="300000018" name="master:datalabel" x="612" y="216" w="120" h="80" z="-1" orient="0" defn="master:datalabel" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="0">
+            <param name="Name" value="VM_F" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="300000019" name="master:datalabel" x="612" y="252" w="120" h="80" z="-1" orient="0" defn="master:datalabel" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="0">
+            <param name="Name" value="VERR_F" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="300000020" name="LAB_ST1A_SIMPL:REGISTRO_SAIDAS" x="936" y="180" w="120" h="80" z="-1" orient="0" defn="LAB_ST1A_SIMPL:REGISTRO_SAIDAS" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="0">
+            <param name="Name" value="REGISTRO_SAIDAS" />
+            <param name="NDEC" value="20.0" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="300000021" name="master:datalabel" x="864" y="180" w="120" h="80" z="-1" orient="0" defn="master:datalabel" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="0">
+            <param name="Name" value="VT" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="300000022" name="master:datalabel" x="864" y="216" w="120" h="80" z="-1" orient="0" defn="master:datalabel" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="0">
+            <param name="Name" value="DVREF" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="300000023" name="master:datalabel" x="864" y="252" w="120" h="80" z="-1" orient="0" defn="master:datalabel" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="0">
+            <param name="Name" value="VS" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="300000024" name="master:datalabel" x="864" y="288" w="120" h="80" z="-1" orient="0" defn="master:datalabel" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="0">
+            <param name="Name" value="EFD_F" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="300000025" name="master:datalabel" x="864" y="324" w="120" h="80" z="-1" orient="0" defn="master:datalabel" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="0">
+            <param name="Name" value="VM_F" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="300000026" name="master:datalabel" x="864" y="360" w="120" h="80" z="-1" orient="0" defn="master:datalabel" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="0">
+            <param name="Name" value="VERR_F" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="300000027" name="master:datalabel" x="864" y="396" w="120" h="80" z="-1" orient="0" defn="master:datalabel" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="0">
+            <param name="Name" value="EFD_D" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="300000028" name="master:datalabel" x="864" y="432" w="120" h="80" z="-1" orient="0" defn="master:datalabel" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="0">
+            <param name="Name" value="VM_D" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="300000029" name="master:datalabel" x="864" y="468" w="120" h="80" z="-1" orient="0" defn="master:datalabel" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="0">
+            <param name="Name" value="VERR_D" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="300000030" name="LAB_ST1A_SIMPL:ST1A_SIMPL_DLL" x="540" y="432" w="120" h="80" z="-1" orient="0" defn="LAB_ST1A_SIMPL:ST1A_SIMPL_DLL" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="0">
+            <param name="Name" value="ST1A_SIMPL_DLL" />
+            <param name="TR" value="0.02" />
+            <param name="VIMAX" value="0.2" />
+            <param name="VIMIN" value="-0.2" />
+            <param name="TC" value="1.0" />
+            <param name="TB" value="10.0" />
+            <param name="KA" value="200.0" />
+            <param name="TA" value="0.02" />
+            <param name="VRMAX" value="5.0" />
+            <param name="VRMIN" value="-4.0" />
+            <param name="EFD0" value="1.6" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="300000031" name="master:datalabel" x="468" y="432" w="120" h="80" z="-1" orient="0" defn="master:datalabel" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="0">
+            <param name="Name" value="VT" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="300000032" name="master:datalabel" x="468" y="468" w="120" h="80" z="-1" orient="0" defn="master:datalabel" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="0">
+            <param name="Name" value="DVREF" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="300000033" name="master:datalabel" x="468" y="504" w="120" h="80" z="-1" orient="0" defn="master:datalabel" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="0">
+            <param name="Name" value="VS" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="300000034" name="master:datalabel" x="612" y="432" w="120" h="80" z="-1" orient="0" defn="master:datalabel" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="0">
+            <param name="Name" value="EFD_D" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="300000035" name="master:datalabel" x="612" y="468" w="120" h="80" z="-1" orient="0" defn="master:datalabel" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="0">
+            <param name="Name" value="VM_D" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="300000036" name="master:datalabel" x="612" y="504" w="120" h="80" z="-1" orient="0" defn="master:datalabel" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="0">
+            <param name="Name" value="VERR_D" />
+          </paramlist>
+        </User>
+      </schematic>
+    </Definition>
+  </definitions>
+  <hierarchy>
+    <call link="-1" name="LAB_ST1A_SIMPL:DS" z="-1" view="false" instance="0">
+      <call link="-1" name="LAB_ST1A_SIMPL:Main" z="-1" view="true" instance="0" />
+    </call>
+  </hierarchy>
+</project>

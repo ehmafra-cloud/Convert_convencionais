@@ -1,0 +1,53 @@
+(
+( IEEE ST1A simplificado - gerado pelo laboratório a partir da base de
+(   controladores
+( Excitatriz estática IEEE 421.5 tipo ST1A, forma mínima: transdutor, avanço-
+(   atraso e amplificador com teto proporcional a VT.
+(
+DCDU
+(ncdu) ( nome cdu )
+ 9001 ST1A_SIMPL
+(EFPAR (npar) (       valpar       )
+DEFPAR #TR     0.02                   ( Constante de tempo do transdutor [s]
+DEFPAR #VIMAX  0.2                    ( Limite máximo do erro de tensão [pu]
+DEFPAR #VIMIN  -0.2                   ( Limite mínimo do erro de tensão [pu]
+DEFPAR #TC     1                      ( Constante de avanço [s]
+DEFPAR #TB     10                     ( Constante de atraso [s]
+DEFPAR #KA     200                    ( Ganho do regulador [pu/pu]
+DEFPAR #TA     0.02                   ( Constante de tempo do regulador [s]
+DEFPAR #VRMAX  5                      ( Teto positivo (multiplica VT) [pu]
+DEFPAR #VRMIN  -4                     ( Teto negativo (multiplica VT) [pu]
+DEFPAR #EFD0   1.6                    ( EFD no regime inicial [pu]
+(nb)i(tipo)o(stip)s(vent) (vsai) ( p1 )( p2 )( p3 )( p4 ) (vmin) (vmax)
+0001 IMPORT VTR           VT
+0002 ENTRAD               DVREF
+0003 INPUT                VS
+0004 ENTRAD               VREF0
+( 0010: transdutor 1/(1+sTR)
+0010 LEDLAG        VT     VM     1.    0.    1.    #TR
+( 0020: erro de tensao
+0020 SOMA          VREF0  VERR
+                   DVREF  VERR
+                  -VM     VERR
+                   VS     VERR
+( 0030: limite do erro
+0030 LIMITA        VERR   VI                              #VIMIN #VIMAX
+( 0040: avanco-atraso (1+sTC)/(1+sTB)
+0040 LEDLAG        VI     VLL    1.    #TC   1.    #TB
+( 0050: teto positivo VT*VRMAX
+0050 GANHO         VT     VRMX   #VRMAX
+( 0060: teto negativo VT*VRMIN
+0060 GANHO         VT     VRMN   #VRMIN
+( 0070: amplificador KA/(1+sTA), limite no estado
+0070 LEDLAG        VLL    EFD    #KA   0.    1.    #TA    VRMN   VRMX
+0005 EXPORT EFD    EFD
+0006 SAIDA         VM
+0007 SAIDA         VERR
+(EFVAL (stip) (vdef) ( d1 )
+DEFVAL        DVREF  0.
+DEFVAL        VS     0.
+(  ENTRAD sem DEFVAL: calculada na inicialização em regime (VREF0 = EFD0/KA + VT
+(    - VS)
+FIMCDU
+(
+999999
